@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <title>Mini App Telegram</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <!-- Script do Telegram -->
+  <script src="https://telegram.org/js/telegram-web-app.js"></script>
+
+  <style>
+    body {
+      margin: 0;
+      background: #0f172a;
+      color: white;
+      font-family: Arial, sans-serif;
+      text-align: center;
+    }
+
+    .container {
+      padding: 20px;
+    }
+
+    h1 {
+      color: #22c55e;
+    }
+
+    .card {
+      background: #1e293b;
+      padding: 20px;
+      border-radius: 15px;
+      margin-top: 20px;
+      box-shadow: 0 0 15px rgba(0,0,0,0.5);
+    }
+
+    button {
+      margin-top: 15px;
+      padding: 15px;
+      width: 100%;
+      font-size: 18px;
+      background: #22c55e;
+      border: none;
+      border-radius: 10px;
+      color: white;
+      cursor: pointer;
+    }
+
+    button:hover {
+      background: #16a34a;
+    }
+  </style>
+</head>
+
+<body>
+  <div class="container">
+
+    <h1>🚀 Meu Mini App</h1>
+
+    <div class="card">
+      <p id="user">Carregando usuário...</p>
+
+      <button onclick="enviar()">📤 Enviar ação pro bot</button>
+    </div>
+
+  </div>
+
+  <script>
+    const tg = window.Telegram.WebApp;
+
+    // Expande tela
+    tg.expand();
+
+    // Pega dados do usuário
+    const user = tg.initDataUnsafe.user;
+
+    if (user) {
+      document.getElementById("user").innerText =
+        "👤 " + user.first_name + " (ID: " + user.id + ")";
+    } else {
+      document.getElementById("user").innerText =
+        "⚠️ Abra pelo Telegram";
+    }
+
+    // Enviar dados pro bot
+    function enviar() {
+      tg.sendData(JSON.stringify({
+        acao: "clicou_botao",
+        user_id: user?.id || null
+      }));
+    }
+  </script>
+
+</body>
+</html>
